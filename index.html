@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fintech Market Analysis — Spreadsheet Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top toolbar -->
+  <header id="toolbar">
+    <div class="toolbar-left">
+      <span class="logo">📊</span>
+      <span class="title">Fintech Market Analysis</span>
+    </div>
+    <div class="toolbar-center">
+      <div id="search-box">
+        <input type="text" id="search-input" placeholder="Search cells…" autocomplete="off">
+        <span id="search-count"></span>
+        <button id="search-prev" title="Previous match">▲</button>
+        <button id="search-next" title="Next match">▼</button>
+        <button id="search-clear" title="Clear search">✕</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <a id="download-btn" href="fintech_market_analysis.xlsx" download title="Download .xlsx">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Formula bar -->
+  <div id="formula-bar">
+    <div id="cell-ref">A1</div>
+    <div id="formula-sep"></div>
+    <div id="cell-value"></div>
+  </div>
+
+  <!-- Spreadsheet area -->
+  <div id="spreadsheet">
+    <!-- Corner (frozen top-left) -->
+    <div id="corner"><div class="corner-cell"></div></div>
+    <!-- Column headers (frozen top) -->
+    <div id="col-headers"><div id="col-headers-inner"></div></div>
+    <!-- Row headers (frozen left) -->
+    <div id="row-headers"><div id="row-headers-inner"></div></div>
+    <!-- Cell grid (scrollable) -->
+    <div id="grid-viewport"><div id="grid"></div></div>
+  </div>
+
+  <!-- Sheet tabs -->
+  <footer id="sheet-tabs">
+    <div id="tabs-container"></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
