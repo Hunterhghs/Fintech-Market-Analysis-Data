@@ -188,9 +188,9 @@
         if (cell.f.b) el.style.fontWeight = "700";
         if (cell.f.i) el.style.fontStyle = "italic";
         if (cell.f.sz && cell.f.sz > 14) el.style.fontSize = "14px";
-        if (cell.f.c) {
-          const fc = cell.f.c.toLowerCase();
-          if (fc !== "#ffffff" && fc !== "#000000") el.style.color = cell.f.c;
+        // Skip dark font colors — they're from Excel's white bg and illegible on dark theme
+        if (cell.f.c && isLightColor(cell.f.c)) {
+          el.style.color = cell.f.c;
         }
       }
 
@@ -211,6 +211,16 @@
     /* Scroll to top */
     $viewport.scrollTop = 0;
     $viewport.scrollLeft = 0;
+  }
+
+  /* Returns true if a hex color is light enough to read on a dark background */
+  function isLightColor(hex) {
+    const h = hex.replace("#", "");
+    const r = parseInt(h.substring(0, 2), 16);
+    const g = parseInt(h.substring(2, 4), 16);
+    const b = parseInt(h.substring(4, 6), 16);
+    // Relative luminance threshold — skip anything too dark
+    return (r * 0.299 + g * 0.587 + b * 0.114) > 140;
   }
 
   /* Heuristic: check if column header contains "%" or "Growth" */
